@@ -1,48 +1,57 @@
 .aboutMain {
   position: relative;
-  background-color: #111827;
-  color: #fce8e8;
-  padding-top: 40px;
+  background-color: #0b0b0b;
+  color: var(--text-main);
+  padding: 100px 0 40px;
   width: 100%;
-  height: auto; /* Allow the height to adjust automatically */
+  height: auto;
 }
 
-.aboutMain::before,
-.aboutMain::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: linear-gradient(to bottom, #6b7280 0%, transparent 100%);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+.sectionHeader {
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.aboutMain::after {
-  background: linear-gradient(to bottom, #d1d5db 0%, transparent 100%);
-  opacity: 0.5;
+.sectionTag {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sectionTitle {
+  font-family: var(--font-instrument), serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.02em;
 }
 
 .about {
   display: flex;
+  gap: 36px;
   justify-content: space-between;
   flex-wrap: wrap;
-  font-weight: 400;
-  font-size: 14px;
-  padding: 0 20px;
-  background-color: #111827;
-  color: #fff;
+  font-size: 1rem;
 }
 
 .expSection {
-  margin: 10px 0;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--bg-border);
+  border-radius: 10px;
+  background-color: #131313;
 }
 
 .description {
   max-width: 48%;
-  color: #F4F5F7;
-  font-size: 14px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .imageContainer {
@@ -56,27 +65,73 @@
 }
 
 .aboutImg {
-  border-radius: 8px;
+  border-radius: 12px;
   object-fit: cover;
   width: 100% !important;
   height: auto !important;
+  filter: grayscale(100%) brightness(0.82);
+  transition: filter 0.5s ease;
+}
+
+.aboutImg:hover {
+  filter: grayscale(0%) brightness(1);
 }
 
 .expDiv {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 
 .section h3 {
   margin-top: 20px;
-  color: #fce8e8;
+  margin-bottom: 14px;
+  color: var(--text-main);
+  font-family: var(--font-instrument), serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.timeline {
+  list-style: none;
+  padding-left: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  margin-left: 6px;
+}
+
+.timeline .expSection {
+  margin-left: 20px;
+  position: relative;
+}
+
+.timeline .expSection::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  left: -27px;
+  top: 20px;
+  box-shadow: 0 0 0 4px rgba(93, 142, 255, 0.2);
+}
+
+.revealItem {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (max-width: 768px) {
   .about {
     flex-direction: column;
-    text-align: center;
+    text-align: left;
   }
 
   .description, .imageContainer {
@@ -86,6 +141,7 @@
 
   .expDiv {
     justify-content: space-between;
+    flex-wrap: wrap;
   }
 
   .imagediv {

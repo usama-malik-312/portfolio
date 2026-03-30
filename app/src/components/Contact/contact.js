@@ -117,10 +117,26 @@ export default function Contact() {
     window.open("https://wa.me/923405254664", "_blank");
   };
 
+  const handleMagneticMove = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left - bounds.width / 2;
+    const y = event.clientY - bounds.top - bounds.height / 2;
+    event.currentTarget.style.setProperty("--mx", `${x * 0.12}px`);
+    event.currentTarget.style.setProperty("--my", `${y * 0.12}px`);
+  };
+
+  const handleMagneticLeave = (event) => {
+    event.currentTarget.style.setProperty("--mx", `0px`);
+    event.currentTarget.style.setProperty("--my", `0px`);
+  };
+
   return (
     <div className={styles.skills}>
       <Container maxWidth="lg">
-        <Heading text={"Contact Me"} color={"#000"} />
+        <div className={styles.sectionHeader}>
+          <span className={styles.sectionTag}>CONTACT</span>
+          <h2 className={styles.sectionTitle}>Let's Build Something Impactful.</h2>
+        </div>
 
         <div className={styles.cardContainer}>
         <ContactCard
@@ -128,24 +144,32 @@ export default function Contact() {
           heading="Email"
           content="Let's get in touch"
           onClick={handleGmailClick}
+          onMouseMove={handleMagneticMove}
+          onMouseLeave={handleMagneticLeave}
         />
         <ContactCard
           icon="/linkedin.svg"
           heading="LinkedIn"
           content="Let's connect"
           onClick={handleLinkedInClick}
+          onMouseMove={handleMagneticMove}
+          onMouseLeave={handleMagneticLeave}
         />
         <ContactCard
           icon="/github.svg"
           heading="Github"
           content="Check out my repos"
           onClick={handleGitHubClick}
+          onMouseMove={handleMagneticMove}
+          onMouseLeave={handleMagneticLeave}
         />
         <ContactCard
           icon="/whatsapp.svg"
           heading="WhatsApp"
           content="Direct Message me"
           onClick={handleWhatsAppClick}
+          onMouseMove={handleMagneticMove}
+          onMouseLeave={handleMagneticLeave}
         />
       </div>
       </Container>
@@ -232,8 +256,10 @@ export default function Contact() {
               variant="contained"
               color="primary"
               className={styles.submitButton}
+              onMouseMove={handleMagneticMove}
+              onMouseLeave={handleMagneticLeave}
             >
-              Submit
+              Get In Touch
             </Button>
           </Container>
         </form>

@@ -1,27 +1,39 @@
 .skills {
+  background-color: #0b0b0b;
+  color: var(--text-main);
+  padding: 100px 0 0;
 }
 
-.heading {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  margin: 20px 0;
-  color: #333;
+.sectionHeader {
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.horizontal-line {
-  border: 0;
-  border-top: 1px solid #080808; /* Adjust color and thickness as needed */
-  margin: 20px 0; /* Adjust margins as needed */
+.sectionTag {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-instrument), serif;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  color: var(--text-main);
 }
 
 .cardContainer {
-  display:  flex;
+  display: flex;
   flex-flow: wrap;
   gap: 20px;
-  padding: 20px;
+  padding: 10px 0 40px;
   justify-content: center;
-  grid-template-columns: repeat(3, 1fr); /* Three columns for larger screens */
 }
 
 @media (max-width: 1024px) {
@@ -36,24 +48,21 @@
   }
 }
 .contactFormDiv{
-  /* margin-top: 20px; */
   display: flex;
-  /* display:  flex; */
   flex-flow: wrap;
   flex-direction: column;
   align-items: center;
-  background-color: #111827;
+  background-color: #0f0f0f;
   color: #fff;
-  padding: 20px;
+  border-top: 1px solid var(--bg-border);
+  padding: 30px 20px 60px;
 }
 .contactForm {
-  /* margin-top: 20px; */
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #111827;
+  background-color: transparent;
   color: #fff;
-  /* padding: 20px; */
   width: 100%;
   max-width: 600px; /* Increased the width */
   border-radius: 0;
@@ -80,13 +89,32 @@
 }
 
 .inputLabel {
-  color: #fff;
-  font-weight: bold;
+  color: var(--text-main);
+  font-weight: 600;
+  font-family: var(--font-inter), sans-serif;
   margin-bottom: 5px;
 }
 
 .inputField {
-  background-color: #fff;
+  background-color: #131313;
+  border-radius: 8px;
+}
+
+.inputField :global(.MuiOutlinedInput-root) {
+  color: var(--text-main);
+  background-color: #131313;
+}
+
+.inputField :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.inputField :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.inputField :global(.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--accent) !important;
   border-radius: 0;
 }
 
@@ -96,17 +124,20 @@
 
 .submitButton {
   margin-top: 20px;
-  background-color: #007BFF;
+  background-color: var(--accent);
   color: #fff;
-  padding: 10px 20px;
-  font-size: 16px;
+  padding: 12px 22px;
+  font-size: 0.85rem;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   border: none;
-  border-radius: 5px;
-  border-radius: 0;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transform: translate3d(var(--mx, 0), var(--my, 0), 0);
+  transition: background-color 0.3s ease, transform 180ms ease;
 }
 
 .submitButton:hover {
-  background-color: #0056b3;
+  background-color: #4f7fff;
 }

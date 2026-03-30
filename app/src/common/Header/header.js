@@ -13,7 +13,8 @@ import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
-import { Grid, Container } from "@mui/material";
+import { Container } from "@mui/material";
+import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 
 const ButtonAppBar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -29,10 +30,10 @@ const ButtonAppBar = () => {
   };
 
   const menuItems = [
-    { text: "About Me", to: "about" },
-    { text: "Skills", to: "skills" },
-    { text: "Projects", to: "projects" },
-    { text: "Contact Me", to: "contact" },
+    { text: "Professional Narrative", to: "about" },
+    { text: "Technical Arsenal", to: "skills" },
+    { text: "Impact Portfolio", to: "projects" },
+    { text: "Get In Touch", to: "contact" },
   ];
 
   const handleScrollToTop = () => {
@@ -44,9 +45,11 @@ const ButtonAppBar = () => {
       <AppBar
         position="fixed"
         sx={{
-          backgroundColor: "#111827",
+          backgroundColor: "rgba(11, 11, 11, 0.78)",
+          backdropFilter: "blur(12px)",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
           color: "#fff",
-          boxShadow: "none",
+          boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)",
           fontSize: "16px",
         }}
       >
@@ -87,9 +90,10 @@ const ButtonAppBar = () => {
               <Typography
                 variant="h6"
                 component="div"
-                style={{ 
-                  // fontFamily: "Poppins", 
-                  fontWeight: 700 }}
+                style={{
+                  fontFamily: "var(--font-instrument), serif",
+                  fontWeight: 700,
+                }}
               >
                 Usama Bin Tahir
               </Typography>
@@ -99,6 +103,7 @@ const ButtonAppBar = () => {
                 display: { xs: "none", md: "flex" },
                 alignItems: "center",
                 fontWeight: 700,
+                gap: 0.5,
               }}
             >
               {menuItems.map((item) => (
@@ -109,14 +114,46 @@ const ButtonAppBar = () => {
                     duration={500}
                     offset={-70}
                   >
-                    <p style={{
-                      //  fontFamily: "Poppins",
-                        fontWeight: 600 }}>
+                    <p
+                      style={{
+                        fontFamily: "var(--font-inter), sans-serif",
+                        letterSpacing: "0.04em",
+                        textTransform: "uppercase",
+                        fontSize: "0.72rem",
+                        fontWeight: 600,
+                      }}
+                    >
                       {item.text}
                     </p>
                   </ScrollLink>
                 </Button>
               ))}
+              <Button
+                component="a"
+                href="/Usama_bin_Tahir, Resume.pdf"
+                download="Usama_Bin_Tahir_Resume.pdf"
+                sx={{
+                  ml: 1.5,
+                  border: "1px solid rgba(93, 142, 255, 0.5)",
+                  color: "var(--text-main)",
+                  borderRadius: "999px",
+                  px: 2,
+                  py: 1,
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  fontFamily: "var(--font-inter), sans-serif",
+                  "&:hover": {
+                    backgroundColor: "rgba(93, 142, 255, 0.18)",
+                    borderColor: "var(--accent)",
+                  },
+                }}
+                startIcon={
+                  <DownloadRoundedIcon sx={{ fontSize: "1rem !important" }} />
+                }
+              >
+                Download Resume
+              </Button>
             </Box>
           </Toolbar>
         </Container>
@@ -127,12 +164,12 @@ const ButtonAppBar = () => {
           onClick={toggleDrawer(false)}
           onKeyDown={toggleDrawer(false)}
           sx={{
-            backgroundColor: "#111827",
+            backgroundColor: "#0B0B0B",
             color: "#fff",
             boxShadow: "none",
             fontSize: "16px",
             width: 250,
-            // fontFamily: "Poppins",
+            borderRight: "1px solid rgba(255,255,255,0.08)",
             fontWeight: 700,
           }}
         >
@@ -150,6 +187,14 @@ const ButtonAppBar = () => {
                 </ScrollLink>
               </ListItem>
             ))}
+            <ListItem
+              component="a"
+              href="/resume.pdf"
+              download
+              sx={{ mt: 1.5 }}
+            >
+              <ListItemText primary="Download Resume" />
+            </ListItem>
           </List>
         </Box>
       </Drawer>

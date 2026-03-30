@@ -1,127 +1,253 @@
-.projectsMain {
+.impactSection {
+  background-color: var(--bg-color);
+  padding: 120px 5%;
   position: relative;
-  background-color: #111827;
-  color: #fce8e8;
-  /* Ensure text is visible against the dark background */
-  padding-top: 40px;
-  /* Add padding to accommodate the height of the texture */
 }
 
-.projectsMain::before,
-.projectsMain::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  /* Adjust the height as needed */
-  background: linear-gradient(to bottom, #6b7280 0%, transparent 100%);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.projectsMain::after {
-  background: linear-gradient(to bottom, #d1d5db 0%, transparent 100%);
-  opacity: 0.5;
-}
-
-.cardContainer {
+.sectionHeader {
+  margin-bottom: 80px;
   display: flex;
-  flex-flow: wrap;
-  gap: 20px;
-  padding: 20px 20px 50px 20px;
-  justify-content: center;
-  grid-template-columns: repeat(3, 1fr);
-  /* Three columns for larger screens */
+  flex-direction: column;
+  gap: 16px;
 }
 
-
-.projectSubMain {
-  /* flex-direction: column; */
-  /* display: flex;
-    justify-content: center;
-    align-items: center; */
-  background-color: #6b7280;
-  padding: 45px;
+.sectionTag {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
 }
 
-.projectSubHead {
+.sectionTitle {
+  font-family: var(--font-instrument), serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--text-main);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.authoritySeal {
+  margin-top: 6px;
+  align-self: flex-start;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  background: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+}
+
+.projectsList {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 120px;
+}
+
+.projectCard {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
   align-items: center;
-  font-size: 42px;
-  font-weight: 800px;
+}
+
+.projectCardReverse {
+  grid-template-columns: 1fr 1.2fr;
+}
+
+.projectCardReverse .projectImageWrapper {
+  order: 2;
+}
+
+.projectImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  background-color: var(--bg-card);
+}
+
+.sharpImage {
+  border-radius: 0;
+}
+
+.projectImage {
+  filter: grayscale(100%) brightness(0.8) contrast(1.1);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.02);
+}
+
+.projectImageWrapper:hover .projectImage {
+  filter: grayscale(0%) brightness(1) contrast(1);
+  transform: scale(1);
+}
+
+.projectContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.projectMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.projectNumber {
+  color: var(--text-main);
+}
+
+.projectHeading {
+  font-family: var(--font-instrument), serif;
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: var(--text-main);
   margin: 0;
 }
 
-.projectSubContent {
-  font-size: 32px;
+.projectDesc {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 480px;
+}
+
+.projectTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tag {
+  padding: 8px 16px;
+  border: 1px solid var(--bg-border);
+  border-radius: 4px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  background-color: var(--bg-card);
+}
+
+.gridSection {
+  margin-top: 120px;
+}
+
+.gridSectionTitle {
+  font-family: var(--font-instrument), serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--text-main);
+  margin-bottom: 40px;
+}
+
+.otherProjectsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.simpleCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--bg-border);
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.simpleCard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.simpleTitle {
+  font-family: var(--font-instrument), serif;
+  font-size: 1.75rem;
+  color: var(--text-main);
+  margin: 0;
+  font-weight: 400;
+}
+
+.simpleTag {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.simpleDesc {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.viewAllWrap {
+  margin-top: 34px;
   display: flex;
   justify-content: center;
+}
+
+.viewAllButton {
+  display: inline-flex;
+  justify-content: center;
   align-items: center;
-  margin: 0;
+  border: 1px solid rgba(93, 142, 255, 0.6);
+  background-color: rgba(93, 142, 255, 0.12);
+  color: var(--text-main);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.viewAllButton:hover {
+  transform: translateY(-2px);
+  background-color: rgba(93, 142, 255, 0.24);
 }
 
 @media (max-width: 1024px) {
-  .cardContainer {
-    grid-template-columns: repeat(2, 1fr);
-    /* Two columns for medium screens */
-  }
-}
-
-@media (max-width: 768px) {
-  .cardContainer {
+  .projectCard, .projectCardReverse {
     grid-template-columns: 1fr;
-    /* Single column for smaller screens */
+    gap: 40px;
   }
-}
-
-/* Tech stack styling */
-.techStack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.techItem {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  font-size: 12px;
-}
-
-.techItem span {
-  white-space: nowrap;
-}
-
-/* Project links styling */
-.projectLinks {
-  display: flex;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.projectLink {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  transition: background 0.2s;
-}
-
-.projectLink:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.linkIcon {
-  font-size: 16px;
+  
+  .projectCardReverse .projectImageWrapper {
+    order: 0;
+  }
 }

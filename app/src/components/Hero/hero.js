@@ -1,45 +1,81 @@
-import React from 'react';
-import Image from 'next/image'; // Assuming you're using Next.js's Image component for optimization
-import styles from './hero.module.css'; // Import the CSS module for styling
-import { Link as ScrollLink, animateScroll as scroll } from 'react-scroll';
-import Button from '@mui/material/Button';
-import DownloadIcon from '@mui/icons-material/Download';
-import { Container } from '@mui/material';
+import React from "react";
+import Image from "next/image";
+import styles from "./hero.module.css";
+import { Link as ScrollLink } from "react-scroll";
+import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
+import { Button } from "@mui/material";
 
 export default function Hero() {
   return (
-    <Container maxWidth="lg" style={{ marginTop: "59px" }}>
+    <section className={styles.heroSection}>
+      <div className={styles.container}>
+        {/* Left Side: Heavy Typography */}
+        <div className={styles.contentLeft}>
+          <div className={styles.availability}>
+            <span className={styles.dot}></span>
+            <span>AVAILABLE FOR WORK 2026</span>
+          </div>
 
-      <section className={styles.hero}>
-        <div className={styles.intro}>
-          <h1 className={styles.name}>Hi, I'm Usama!</h1>
-          <p className={styles.description}>A web developer based in Kahuta, RWP, creating seamless digital experiences. Elevate Your Web Presence. Explore my work and let’s discuss your project!</p>
-          <div className={styles.buttons}>
-            <ScrollLink to="about" smooth={true} duration={500} offset={-70}>
-              <Button className={styles.buttonAbout}>About Me</Button>
+          <h1 className={styles.headline}>
+            <span>Usama Bin Tahir</span>
+            <br />
+            <span className={styles.headlineDash}>— </span>
+            <em className={styles.italicSerif}>Engineering</em>
+            <br />
+            <span>Scalable</span>
+            <br />
+            <span>Digital Systems.</span>
+          </h1>
+
+          <p className={styles.description}>
+            Specializing in high-performance Fleet Management and Enterprise
+            solutions that transform complex data into operational clarity.
+          </p>
+
+          <div className={styles.heroCtaRow}>
+            <ScrollLink to="contact" smooth={true} duration={500} offset={-70}>
+              <button className={styles.heroButton}>Get In Touch</button>
             </ScrollLink>
-            <Button startIcon={<DownloadIcon />}
+            <Button
+              startIcon={<DownloadRoundedIcon />}
               href="/Usama_bin_Tahir, Resume.pdf"
               download="Usama_Bin_Tahir_Resume.pdf"
-              className={styles.buttonResume}>Resume</Button>
+              className={styles.buttonResume}
+            >
+              Access Full CV (PDF)
+            </Button>
           </div>
-        </div>
-        <div className={styles.imageContainer}>
-          <div
-            className={styles.diamond}
-          >
-            <Image
-              src="/u3.jpg" // Update with the actual path to your image
-              alt="Hero Image"
-              layout="responsive"
-              width={500}
-              height={500}
-              className={styles.heroImage}
-            />
-          </div>
-        </div>
-      </section>
-    </Container>
 
+          <div className={styles.scrollIndicator}>
+            <span className={styles.scrollText}>SCROLL TO EXPLORE</span>
+            <span className={styles.scrollLine}></span>
+          </div>
+        </div>
+
+        {/* Right Side: Headshot & Badge */}
+        <div className={styles.contentRight}>
+          <div className={styles.imageWrapper}>
+            <div className={styles.imageGlow}></div>
+            <Image
+              src="/u3.jpg"
+              alt="Usama Bin Tahir"
+              layout="fill"
+              objectFit="cover"
+              objectPosition="center"
+              className={styles.headshot}
+            />
+
+            {/* Elite Recognition Badge */}
+            <div className={styles.glassBadge}>
+              <div className={styles.badgeIcon}>🥈</div>
+              <div className={styles.badgeText}>
+                <strong>Silver Medalist</strong>
+                <span>@ UET</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -4,13 +4,15 @@ const Heading = ({ text, color }) => {
   return (
     <h1 
     style={{
-        fontFamily:"Poppins",
-        fontSize:"42px",
-        fontWeight:"800px",
+        fontFamily:"var(--font-instrument), serif",
+        fontSize:"clamp(2rem, 4vw, 3rem)",
+        fontWeight:400,
         display:"flex",
         justifyContent:"center",
         alignItems:"center",
-        color:{color},
+        color: color || "var(--text-main)",
+        letterSpacing: "-0.02em",
+        marginBottom: "24px"
     }}>
       {text}
     </h1>

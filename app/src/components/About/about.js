@@ -1,8 +1,8 @@
 import * as React from 'react';
 import Image from 'next/image'; // Assuming you're using Next.js's Image component for optimization
 import styles from './about.module.css'; // Import the CSS module for styling
-import Heading from '../../common/Heading/heading';
 import { Container } from '@mui/material';
+import { useEffect, useRef } from "react";
 
 const experience = [
   {
@@ -34,10 +34,35 @@ const education = [
 ];
 
 export default function About() {
+  const timelineRef = useRef(null);
+
+  useEffect(() => {
+    const items = timelineRef.current?.querySelectorAll("[data-reveal]");
+    if (!items?.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(styles.revealed);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className={styles.aboutMain}>
       <Container maxWidth="lg">
-        <Heading text={"About Me"} color={"#fff"} />
+        <div className={styles.sectionHeader}>
+          <span className={styles.sectionTag}>CAREER ARC</span>
+          <h2 className={styles.sectionTitle}>Professional Narrative</h2>
+        </div>
         <div className={styles.about}>
           <div className={styles.imageContainer}>
             <div className={styles.imagediv}>
@@ -54,16 +79,15 @@ export default function About() {
           </div>
           <div className={styles.description}>
             <p>
-              Hi, I'm Usama Bin Tahir, a passionate software developer focused on delivering seamless and efficient solutions for the digital world. With experience in front-end and full-stack development, I specialize in building high-quality, user-friendly web applications. My journey in the tech industry includes working with reputable companies in Islamabad and Rawalpindi. I am always keen to learn new technologies and take on exciting challenges. Outside of work, I enjoy playing cricket and have a keen interest in cars.
+              I build resilient product systems where front-end experience meets measurable business outcomes. From real-time fleet interfaces to education platforms, I focus on translating complex workflows into reliable and human-centered digital products.
             </p>
-
-            <div className={styles.section}>
-              <h3>Experience</h3>
-              <ul>
+            <div className={styles.section} ref={timelineRef}>
+              <h3>Experience Timeline</h3>
+              <ul className={styles.timeline}>
                 {experience.map((item, index) => (
-                  <li key={index} className={styles.expSection}>
+                  <li key={index} className={`${styles.expSection} ${styles.revealItem}`} data-reveal>
                     <div className={styles.expDiv}>
-                      <div>{item.name}</div>  
+                      <div>{item.name}</div>
                       <div>{item.date}</div>
                     </div>
                     <div className={styles.expDiv}>

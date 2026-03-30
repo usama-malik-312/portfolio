@@ -4,14 +4,16 @@ import * as React from 'react';
 export default function Footer() {
   return (
     <section className="hero"  style={{
-      backgroundColor:"#111827",
-      color:"#fff",
+      backgroundColor:"#0b0b0b",
+      color:"var(--text-muted)",
       boxShadow:'none',
-      // fontSize:"16px",
-      borderTop:"2px solid grey",
-      padding : "10px" 
+      borderTop:"1px solid rgba(255,255,255,0.08)",
+      padding : "18px",
+      textAlign: "center",
+      fontFamily: "var(--font-inter), sans-serif",
+      fontSize: "0.85rem"
     }}>
-    <p> 2024 Usama Bin Tahir.</p>
+    <p>2026 Usama Bin Tahir.</p>
   </section>
   );
 }

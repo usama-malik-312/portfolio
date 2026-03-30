@@ -1,9 +1,15 @@
 import React from "react";
 import styles from "./common.module.css"; // Import the CSS module for styling
 
-const ContactCard = ({ icon, heading, content, onClick }) => {
+const ContactCard = ({ icon, heading, content, onClick, onMouseMove, onMouseLeave }) => {
   return (
-    <div className={styles.contactCard} onClick={onClick} style={{ cursor: "pointer" }}>
+    <div
+      className={styles.contactCard}
+      onClick={onClick}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      style={{ cursor: "pointer" }}
+    >
       <img
         src={icon}
         alt="Contact"
