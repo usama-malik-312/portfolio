@@ -1,44 +1,27 @@
-import * as React from 'react';
+"use client";
+
+import { useState } from 'react';
 import styles from './projects.module.css';
 import Image from 'next/image';
 import Link from 'next/link';
+import { featuredProjects, otherProjects } from '@/data/projects';
+import ProjectModal from '@/components/ProjectModal';
 
-const impactProjects = [
-  {
-    image: "/ntsc2.jpg",
-    tagline: "FLEET MANAGEMENT",
-    heading: "Enroute Technologies",
-    desc: "Engineered real-time logistics infrastructure handling thousands of concurrent telemetry streams. Powering KSA Vision 2030 Initiatives for national enterprise partners.",
-    tags: ["REACT.JS", "TYPESCRIPT", "NODE.JS"]
-  },
-  {
-    image: "/tabsera.jpg",
-    tagline: "E-LEARNING PLATFORM",
-    heading: "Smart Fusion",
-    desc: "Developed a unified educational ecosystem focusing on accredited e-learning infrastructure and secure marketplace integrations for large-scale institutional deployments.",
-    tags: ["NEXT.JS", "EXPRESS", "POSTGRESQL"]
-  }
-];
+function taglineFromLabel(label) {
+  const parts = label.split('—');
+  if (parts.length < 2) return label.trim();
+  return `— ${parts.slice(1).join('—').trim()}`;
+}
 
-const otherProjects = [
-  {
-    heading: "Sianty",
-    subheading: "Garage Software",
-    desc: "Architected a comprehensive garage management system digitizing workshop operations, including vehicle maintenance tracking, automated job cards, and invoicing modules.",
-  },
-  {
-    heading: "Medical Lens",
-    subheading: "Financial Frauds Detection",
-    desc: "Engineered a healthcare payment integrity solution to prevent Fraud, Waste, & Abuse (FWA) in medical claims using secure user management and GraphQL.",
-  },
-  {
-    heading: "Tijari",
-    subheading: "Ecommerce Platform",
-    desc: "Built a multi-service digital ecosystem for online shopping, food delivery, and bill payments, designed for high-concurrency corporate and government client needs.",
-  }
-];
+function cardPreviewText(description) {
+  const first = description.split('.')[0]?.trim() || description;
+  if (first.length <= 120) return first;
+  return `${first.slice(0, 120).trim()}…`;
+}
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
   return (
     <section className={styles.impactSection} id="projects">
       <div className={styles.container}>
@@ -49,30 +32,43 @@ export default function Projects() {
         </div>
 
         <div className={styles.projectsList}>
-          {impactProjects.map((project, index) => {
+          {featuredProjects.map((project, index) => {
             const isEven = index % 2 !== 0;
+            const coverSrc = project.images[0] || '/ntsc2.jpg';
             return (
-              <div key={index} className={`${styles.projectCard} ${isEven ? styles.projectCardReverse : ''}`}>
+              <div
+                key={project.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                className={`${styles.projectCard} ${isEven ? styles.projectCardReverse : ''} cursor-pointer`}
+              >
                 <div className={styles.projectImageWrapper}>
                   <Image 
-                    src={project.image} 
-                    alt={project.heading} 
+                    src={coverSrc} 
+                    alt={project.title} 
                     layout="fill" 
                     objectFit="cover" 
-                    className={`${styles.projectImage} ${project.heading === "Smart Fusion" ? styles.sharpImage : ""}`} 
+                    className={`${styles.projectImage} ${index === 1 ? styles.sharpImage : ""}`} 
                   />
                   <div className={styles.imageOverlay}></div>
                 </div>
                 
                 <div className={styles.projectContent}>
                   <div className={styles.projectMeta}>
-                    <span className={styles.projectNumber}>0{index + 1}</span>
-                    <span className={styles.projectTagline}>— {project.tagline}</span>
+                    <span className={styles.projectNumber}>0{project.homepageOrder ?? index + 1}</span>
+                    <span className={styles.projectTagline}>{taglineFromLabel(project.label)}</span>
                   </div>
-                  <h3 className={styles.projectHeading}>{project.heading}</h3>
-                  <p className={styles.projectDesc}>{project.desc}</p>
+                  <h3 className={styles.projectHeading}>{project.title}</h3>
+                  <p className={styles.projectDesc}>{project.description}</p>
                   <div className={styles.projectTags}>
-                    {project.tags.map(tag => (
+                    {project.tech.map(tag => (
                       <span key={tag} className={styles.tag}>{tag}</span>
                     ))}
                   </div>
@@ -85,11 +81,28 @@ export default function Projects() {
         <div className={styles.gridSection}>
           <h3 className={styles.gridSectionTitle}>Other Notable Works</h3>
           <div className={styles.otherProjectsGrid}>
-            {otherProjects.map((proj, idx) => (
-              <div key={idx} className={styles.simpleCard}>
-                <h4 className={styles.simpleTitle}>{proj.heading}</h4>
-                <span className={styles.simpleTag}>{proj.subheading}</span>
-                <p className={styles.simpleDesc}>{proj.desc}</p>
+            {otherProjects.map((proj) => (
+              <div
+                key={proj.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedProject(proj)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(proj);
+                  }
+                }}
+                className={`${styles.simpleCard} cursor-pointer`}
+              >
+                <h4 className={styles.simpleTitle}>{proj.title}</h4>
+                <span className={styles.simpleTag}>{proj.category}</span>
+                <p className={styles.simpleDesc}>{cardPreviewText(proj.description)}</p>
+                <div className={styles.projectTags}>
+                  {proj.tech.map((tag) => (
+                    <span key={tag} className={styles.tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
@@ -100,6 +113,7 @@ export default function Projects() {
           </div>
         </div>
       </div>
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }

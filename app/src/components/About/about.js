@@ -6,22 +6,25 @@ import { useEffect, useRef } from "react";
 
 const experience = [
   {
-    name: 'Enroutech Technologies', 
-    date: 'Nov 2022 - Present',
-    role: 'FrontEnd Developer',
-    city: "Rawalpindi"
+    name: 'Enroute Technologies',
+    date: 'Nov 2022 – Present',
+    role: 'Front-End Developer',
+    city: "Rawalpindi, PK",
+    description: 'Fleet telematics, mobility platforms, and automotive ERP for KSA and UAE enterprise clients. Delivered DarbConnect, FleetOS, MobilityX, RxLink, VMS, Flotilla IoT, and Sianty.',
   },
-  { 
-    name: 'Smart Fusion', 
-    date: 'May 2022 - Oct 2022', 
+  {
+    name: 'Smart Fusion',
+    date: 'May 2022 – Oct 2022',
     role: 'Full Stack Developer',
-    city: "Islamabad"
+    city: "Islamabad, PK",
+    description: 'Built Tabsera end-to-end — an AI-powered e-learning platform with courses, 1-on-1 tutoring, AI tutors, gamification, and parent dashboards.',
   },
-  { 
-    name: 'Zigron',
-    date: 'April 2021 - July 2021',
-    role: 'Intern Full Stack',
-    city: "Islamabad"
+  {
+    name: 'Zigron Inc',
+    date: 'Apr 2021 – Jul 2021',
+    role: 'Full Stack Developer (Intern)',
+    city: "Islamabad, PK",
+    description: 'Built Medicalens — a healthcare FWA detection platform for insurance companies with secure role-based authentication.',
   },
 ];
 
@@ -30,6 +33,27 @@ const education = [
     degree: 'BSCS',
     date: '2017 - 2021', 
     university: 'UET Taxila' 
+  },
+];
+
+const certifications = [
+  {
+    title: "Full Stack Web Development",
+    issuer: "Udemy",
+    year: "2022",
+    desc: "React, Node.js, Express, MongoDB, REST APIs, and cloud deployment.",
+  },
+  {
+    title: "Certificate of Appreciation",
+    issuer: "Enroute Technologies",
+    year: "2024",
+    desc: "Awarded for outstanding performance on mission-critical fleet and mobility platform delivery.",
+  },
+  {
+    title: "Silver Medal — Academic Excellence",
+    issuer: "UET Taxila",
+    year: "2021",
+    desc: "Top-tier graduate. CGPA 3.31/4.0.",
   },
 ];
 
@@ -79,7 +103,7 @@ export default function About() {
           </div>
           <div className={styles.description}>
             <p>
-              I build resilient product systems where front-end experience meets measurable business outcomes. From real-time fleet interfaces to education platforms, I focus on translating complex workflows into reliable and human-centered digital products.
+              I'm a Full Stack Developer with 4+ years delivering production systems for enterprise clients in Saudi Arabia, UAE, and the United States. I've built IoT-enabled fleet dashboards tracking thousands of vehicles in real time, a white-label GPS platform compatible with 2,000+ hardware devices, a UAE automotive workshop ERP, an AI-powered e-learning platform used across Pakistan and the Gulf, and a US truck dispatching tool — all shipped on schedule. I care about clean code, fast UIs, and software that non-technical users actually enjoy.
             </p>
             <div className={styles.section} ref={timelineRef}>
               <h3>Experience Timeline</h3>
@@ -94,6 +118,9 @@ export default function About() {
                       <div>{item.role}</div>
                       <div>{item.city}</div>
                     </div>
+                    <div className={styles.expDiv}>
+                      <div>{item.description}</div>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -107,6 +134,23 @@ export default function About() {
                     <div className={styles.expDiv}>
                       <div><strong>{item.degree}</strong> - {item.university}</div>  
                       <div>{item.date}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className={styles.section}>
+              <h3>Certifications & Awards</h3>
+              <ul>
+                {certifications.map((item, index) => (
+                  <li key={index} className={styles.expSection}>
+                    <div className={styles.expDiv}>
+                      <div><strong>{item.title}</strong> - {item.issuer}</div>
+                      <div>{item.year}</div>
+                    </div>
+                    <div className={styles.expDiv}>
+                      <div>{item.desc}</div>
                     </div>
                   </li>
                 ))}

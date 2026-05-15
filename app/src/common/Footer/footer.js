@@ -13,7 +13,7 @@ export default function Footer() {
       fontFamily: "var(--font-inter), sans-serif",
       fontSize: "0.85rem"
     }}>
-    <p>2026 Usama Bin Tahir.</p>
+    <p>© 2026 Usama Bin Tahir · Full Stack Developer · Open to Remote Opportunities</p>
   </section>
   );
 }

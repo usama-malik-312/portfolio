@@ -13,23 +13,20 @@ export default function Hero() {
         <div className={styles.contentLeft}>
           <div className={styles.availability}>
             <span className={styles.dot}></span>
-            <span>AVAILABLE FOR WORK 2026</span>
+            <span>OPEN TO REMOTE OPPORTUNITIES — 2026</span>
           </div>
 
           <h1 className={styles.headline}>
             <span>Usama Bin Tahir</span>
             <br />
             <span className={styles.headlineDash}>— </span>
-            <em className={styles.italicSerif}>Engineering</em>
+            <em className={styles.italicSerif}>Building Products That</em>
             <br />
-            <span>Scalable</span>
-            <br />
-            <span>Digital Systems.</span>
+            <span>Work at Scale.</span>
           </h1>
 
           <p className={styles.description}>
-            Specializing in high-performance Fleet Management and Enterprise
-            solutions that transform complex data into operational clarity.
+            Full Stack Developer with 4+ years across fleet telematics, automotive ERP, AI-powered e-learning, and US enterprise SaaS — for clients in Saudi Arabia, UAE, and the United States.
           </p>
 
           <div className={styles.heroCtaRow}>
@@ -38,8 +35,8 @@ export default function Hero() {
             </ScrollLink>
             <Button
               startIcon={<DownloadRoundedIcon />}
-              href="/Usama_bin_Tahir, Resume.pdf"
-              download="Usama_Bin_Tahir_Resume.pdf"
+              href="/Usama_Bin_Tahir_Resume_2026.pdf"
+              download="Usama_Bin_Tahir_Resume_2026.pdf"
               className={styles.buttonResume}
             >
               Access Full CV (PDF)
