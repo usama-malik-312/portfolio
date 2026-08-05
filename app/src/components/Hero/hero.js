@@ -26,7 +26,9 @@ export default function Hero() {
           </h1>
 
           <p className={styles.description}>
-            Full Stack Developer with 4+ years across fleet telematics, automotive ERP, AI-powered e-learning, and US enterprise SaaS — for clients in Saudi Arabia, UAE, and the United States.
+            Full Stack Developer with 4+ years across fleet telematics,
+            automotive ERP, AI-powered e-learning, and US enterprise SaaS — for
+            clients in Saudi Arabia, UAE, and the United States.
           </p>
 
           <div className={styles.heroCtaRow}>
@@ -35,8 +37,8 @@ export default function Hero() {
             </ScrollLink>
             <Button
               startIcon={<DownloadRoundedIcon />}
-              href="/Usama_Bin_Tahir_Resume_2026.pdf"
-              download="Usama_Bin_Tahir_Resume_2026.pdf"
+              href="/Usama_bin_Tahir, Resume.pdf"
+              download="Usama_bin_Tahir, Resume.pdf"
               className={styles.buttonResume}
             >
               Access Full CV (PDF)

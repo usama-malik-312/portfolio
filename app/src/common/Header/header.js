@@ -130,8 +130,8 @@ const ButtonAppBar = () => {
               ))}
               <Button
                 component="a"
-                href="/Usama_Bin_Tahir_Resume_2026.pdf"
-                download="Usama_Bin_Tahir_Resume_2026.pdf"
+                href="/Usama_bin_Tahir, Resume.pdf"
+                download="Usama_bin_Tahir, Resume.pdf"
                 sx={{
                   ml: 1.5,
                   border: "1px solid rgba(93, 142, 255, 0.5)",
