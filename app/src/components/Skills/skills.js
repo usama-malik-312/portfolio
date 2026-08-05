@@ -31,7 +31,7 @@ import {
   SiNotion,
   SiElm,
   SiWhatsapp,
-  SiTwilio,
+  SiMeta,
   SiGooglemaps,
   SiOpenstreetmap,
   SiMapbox,
@@ -135,7 +135,7 @@ export default function Skills() {
                 color="#25D366"
                 name="WhatsApp/Meta API"
               />
-              <SkillItem icon={SiTwilio} color="#F22F46" name="Infobip" />
+              <SkillItem icon={SiMeta} color="#0668E1" name="Infobip" />
               <SkillItem
                 icon={SiGooglemaps}
                 color="#4285F4"
