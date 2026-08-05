@@ -1,20 +1,20 @@
 "use client";
 
-import { useState } from 'react';
-import styles from './projects.module.css';
-import Image from 'next/image';
-import Link from 'next/link';
-import { featuredProjects, otherProjects } from '@/data/projects';
-import ProjectModal from '@/components/ProjectModal';
+import { useState } from "react";
+import styles from "./projects.module.css";
+import Image from "next/image";
+import Link from "next/link";
+import { featuredProjects, otherProjects } from "@/data/projects";
+import ProjectModal from "@/components/ProjectModal";
 
 function taglineFromLabel(label) {
-  const parts = label.split('—');
+  const parts = label.split("—");
   if (parts.length < 2) return label.trim();
-  return `— ${parts.slice(1).join('—').trim()}`;
+  return `— ${parts.slice(1).join("—").trim()}`;
 }
 
 function cardPreviewText(description) {
-  const first = description.split('.')[0]?.trim() || description;
+  const first = description.split(".")[0]?.trim() || description;
   if (first.length <= 120) return first;
   return `${first.slice(0, 120).trim()}…`;
 }
@@ -34,7 +34,7 @@ export default function Projects() {
         <div className={styles.projectsList}>
           {featuredProjects.map((project, index) => {
             const isEven = index % 2 !== 0;
-            const coverSrc = project.images[0] || '/ntsc2.jpg';
+            const coverSrc = project.images[0] || "/";
             return (
               <div
                 key={project.id}
@@ -42,34 +42,40 @@ export default function Projects() {
                 tabIndex={0}
                 onClick={() => setSelectedProject(project)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSelectedProject(project);
                   }
                 }}
-                className={`${styles.projectCard} ${isEven ? styles.projectCardReverse : ''} cursor-pointer`}
+                className={`${styles.projectCard} ${isEven ? styles.projectCardReverse : ""} cursor-pointer`}
               >
                 <div className={styles.projectImageWrapper}>
-                  <Image 
-                    src={coverSrc} 
-                    alt={project.title} 
-                    layout="fill" 
-                    objectFit="cover" 
-                    className={`${styles.projectImage} ${index === 1 ? styles.sharpImage : ""}`} 
+                  <Image
+                    src={coverSrc}
+                    alt={project.title}
+                    layout="fill"
+                    objectFit="cover"
+                    className={`${styles.projectImage} ${index === 1 ? styles.sharpImage : ""}`}
                   />
                   <div className={styles.imageOverlay}></div>
                 </div>
-                
+
                 <div className={styles.projectContent}>
                   <div className={styles.projectMeta}>
-                    <span className={styles.projectNumber}>0{project.homepageOrder ?? index + 1}</span>
-                    <span className={styles.projectTagline}>{taglineFromLabel(project.label)}</span>
+                    <span className={styles.projectNumber}>
+                      0{project.homepageOrder ?? index + 1}
+                    </span>
+                    <span className={styles.projectTagline}>
+                      {taglineFromLabel(project.label)}
+                    </span>
                   </div>
                   <h3 className={styles.projectHeading}>{project.title}</h3>
                   <p className={styles.projectDesc}>{project.description}</p>
                   <div className={styles.projectTags}>
-                    {project.tech.map(tag => (
-                      <span key={tag} className={styles.tag}>{tag}</span>
+                    {project.tech.map((tag) => (
+                      <span key={tag} className={styles.tag}>
+                        {tag}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -88,7 +94,7 @@ export default function Projects() {
                 tabIndex={0}
                 onClick={() => setSelectedProject(proj)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSelectedProject(proj);
                   }
@@ -97,10 +103,14 @@ export default function Projects() {
               >
                 <h4 className={styles.simpleTitle}>{proj.title}</h4>
                 <span className={styles.simpleTag}>{proj.category}</span>
-                <p className={styles.simpleDesc}>{cardPreviewText(proj.description)}</p>
+                <p className={styles.simpleDesc}>
+                  {cardPreviewText(proj.description)}
+                </p>
                 <div className={styles.projectTags}>
                   {proj.tech.map((tag) => (
-                    <span key={tag} className={styles.tag}>{tag}</span>
+                    <span key={tag} className={styles.tag}>
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -113,7 +123,10 @@ export default function Projects() {
           </div>
         </div>
       </div>
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }

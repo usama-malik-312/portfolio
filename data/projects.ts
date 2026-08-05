@@ -42,7 +42,7 @@ export const projects: Project[] = [
       "Front-End Developer — built all UI modules, integrated IoT real-time monitoring feeds and third-party API connections.",
     tech: ["React.js", "TypeScript", "Tailwind CSS", "WebSockets", "REST APIs"],
     liveUrl: null,
-    images: ["/projects/fleeetos/1.jpg"],
+    images: ["/"],
     featured: true,
     homepageOrder: 2,
   },
