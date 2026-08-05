@@ -34,7 +34,7 @@ export default function Projects() {
         <div className={styles.projectsList}>
           {featuredProjects.map((project, index) => {
             const isEven = index % 2 !== 0;
-            const coverSrc = project.images[0] || "/";
+            const coverSrc = project.images[0] || "/ntsc2.jpg";
             return (
               <div
                 key={project.id}

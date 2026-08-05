@@ -49,7 +49,7 @@ export default function ProjectModal({ project, onClose }: Props) {
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition hover:bg-white/20"
+          className="absolute top-3 right-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-[#0a0a0a] text-base font-semibold text-white shadow-lg transition hover:bg-[#1a1a1a]"
           aria-label="Close modal"
           type="button"
         >
@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               <img
                 src={project.images[imgIndex]}
                 alt={`${project.title} screenshot ${imgIndex + 1}`}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
                     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='100%25' height='100%25' fill='%23111'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-size='16' fill='%23444'%3EAdd screenshots to /public/projects/" +
@@ -77,18 +77,18 @@ export default function ProjectModal({ project, onClose }: Props) {
                     onClick={() =>
                       setImgIndex((i) => (i === 0 ? project.images.length - 1 : i - 1))
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/90 transition"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black/90 transition"
                   >
                     ‹
                   </button>
                   <button
                     type="button"
                     onClick={() => setImgIndex((i) => (i + 1) % project.images.length)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/90 transition"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black/90 transition"
                   >
                     ›
                   </button>
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5 rounded-full bg-black/50 px-2 py-1.5">
                     {project.images.map((_, i) => (
                       <button
                         type="button"

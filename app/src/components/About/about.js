@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 const experience = [
   {
     name: 'Enroute Technologies',
+    url: 'https://enroutech.com/',
     date: 'Nov 2022 – Present',
     role: 'Front-End Developer',
     city: "Rawalpindi, PK",
@@ -14,6 +15,7 @@ const experience = [
   },
   {
     name: 'Smart Fusion',
+    url: 'https://smartfusion.co/',
     date: 'May 2022 – Oct 2022',
     role: 'Full Stack Developer',
     city: "Islamabad, PK",
@@ -21,6 +23,7 @@ const experience = [
   },
   {
     name: 'Zigron Inc',
+    url: 'https://www.zigron.com/',
     date: 'Apr 2021 – Jul 2021',
     role: 'Full Stack Developer (Intern)',
     city: "Islamabad, PK",
@@ -111,7 +114,20 @@ export default function About() {
                 {experience.map((item, index) => (
                   <li key={index} className={`${styles.expSection} ${styles.revealItem}`} data-reveal>
                     <div className={styles.expDiv}>
-                      <div>{item.name}</div>
+                      <div>
+                        {item.url ? (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
+                          >
+                            {item.name}
+                          </a>
+                        ) : (
+                          item.name
+                        )}
+                      </div>
                       <div>{item.date}</div>
                     </div>
                     <div className={styles.expDiv}>
